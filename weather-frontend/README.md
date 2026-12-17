@@ -4,7 +4,7 @@ React, TypeScript ve Vite ile geliştirilen bu arayüz [hava durumu API'sine](..
 
 ## Kurulum
 
-Node.js 22.12 veya üzerini kullan. [Vite yapılandırması](vite.config.ts) bu klasördeki `localhost-key.pem` ve `localhost-cert.pem` dosyalarını okur. Depodaki anahtarı kullanma. Kendi bilgisayarında yalnızca geliştirme için yeni bir localhost anahtarı ve sertifikası oluştur. Yerel dosyaları Git'e ekleme.
+Node.js 22.12 veya üzerini kullan. [Vite yapılandırması](vite.config.ts) yerel HTTPS için `.certs/key.pem` ve `.certs/cert.pem` dosyalarını okur. Kendi localhost sertifikanı ve anahtarını kullan. Dosyalar yoksa Vite HTTP ile başlar.
 
 ```sh
 cd weather-frontend
@@ -12,4 +12,4 @@ npm ci
 npm run dev
 ```
 
-[İstemciyi aç](https://localhost:5173). Tarayıcıda sertifika hatası varsa yerel sertifikayı ve alan adını kontrol et. `npm run build` TypeScript kontrolünden sonra dağıtım dosyalarını üretir.
+Vite tarafından gösterilen adresi aç. Tarayıcıda sertifika hatası varsa yerel sertifikayı ve alan adını kontrol et. `npm run build` TypeScript kontrolünden sonra dağıtım dosyalarını üretir.
